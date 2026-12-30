@@ -681,10 +681,11 @@ class PinpageCategories:
         page_size: int | NotGiven = NOT_GIVEN,
         page_token: str | NotGiven = NOT_GIVEN,
         parent_category_id: str | NotGiven = NOT_GIVEN,
+        tree_etag: str | NotGiven = NOT_GIVEN,
         headers: Mapping[str, str] | None = None,
         idempotency_key: str | None = None,
     ) -> models.ListCategoriesResponse:
-        "ListCategories\n\nList one level of direct child categories.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\norderBy: Optional. name asc (default) or updated_at desc.\n\nparentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node."
+        "ListCategories\n\nList one level of direct child categories.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\norderBy: Optional. name asc (default) or updated_at desc.\n\nparentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node.\n\ntreeEtag: Optional. Tree snapshot validator obtained from a previous response. When\n present, the listing is served from that snapshot; when the snapshot is no\n longer readable the request fails with PINPAGE_TREE_SNAPSHOT_STALE so\n directory and page listings are never stitched from different tree\n versions. Page tokens embed their snapshot and fail the same way once\n stale; clients restart from the first page with a fresh snapshot."
         return cast(
             models.ListCategoriesResponse,
             self._client.request(
@@ -698,6 +699,7 @@ class PinpageCategories:
                     "page_size": page_size,
                     "page_token": page_token,
                     "parentCategoryId": parent_category_id,
+                    "treeEtag": tree_etag,
                 },
                 headers=headers,
                 idempotency_key=idempotency_key,
@@ -713,11 +715,12 @@ class PinpageCategories:
         page_size: int | NotGiven = NOT_GIVEN,
         page_token: str | NotGiven = NOT_GIVEN,
         parent_category_id: str | NotGiven = NOT_GIVEN,
+        tree_etag: str | NotGiven = NOT_GIVEN,
         headers: Mapping[str, str] | None = None,
         idempotency_key: str | None = None,
         max_pages: int | None = None,
     ) -> Iterator[models.Category]:
-        "ListCategories\n\nList one level of direct child categories.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\norderBy: Optional. name asc (default) or updated_at desc.\n\nparentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node."
+        "ListCategories\n\nList one level of direct child categories.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\norderBy: Optional. name asc (default) or updated_at desc.\n\nparentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node.\n\ntreeEtag: Optional. Tree snapshot validator obtained from a previous response. When\n present, the listing is served from that snapshot; when the snapshot is no\n longer readable the request fails with PINPAGE_TREE_SNAPSHOT_STALE so\n directory and page listings are never stitched from different tree\n versions. Page tokens embed their snapshot and fail the same way once\n stale; clients restart from the first page with a fresh snapshot."
         return cast(
             Iterator[models.Category],
             self._client.paginate(
@@ -731,6 +734,7 @@ class PinpageCategories:
                     "page_size": page_size,
                     "page_token": page_token,
                     "parentCategoryId": parent_category_id,
+                    "treeEtag": tree_etag,
                 },
                 headers=headers,
                 idempotency_key=idempotency_key,
@@ -894,10 +898,11 @@ class AsyncPinpageCategories:
         page_size: int | NotGiven = NOT_GIVEN,
         page_token: str | NotGiven = NOT_GIVEN,
         parent_category_id: str | NotGiven = NOT_GIVEN,
+        tree_etag: str | NotGiven = NOT_GIVEN,
         headers: Mapping[str, str] | None = None,
         idempotency_key: str | None = None,
     ) -> models.ListCategoriesResponse:
-        "ListCategories\n\nList one level of direct child categories.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\norderBy: Optional. name asc (default) or updated_at desc.\n\nparentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node."
+        "ListCategories\n\nList one level of direct child categories.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\norderBy: Optional. name asc (default) or updated_at desc.\n\nparentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node.\n\ntreeEtag: Optional. Tree snapshot validator obtained from a previous response. When\n present, the listing is served from that snapshot; when the snapshot is no\n longer readable the request fails with PINPAGE_TREE_SNAPSHOT_STALE so\n directory and page listings are never stitched from different tree\n versions. Page tokens embed their snapshot and fail the same way once\n stale; clients restart from the first page with a fresh snapshot."
         return cast(
             models.ListCategoriesResponse,
             await self._client.request(
@@ -911,6 +916,7 @@ class AsyncPinpageCategories:
                     "page_size": page_size,
                     "page_token": page_token,
                     "parentCategoryId": parent_category_id,
+                    "treeEtag": tree_etag,
                 },
                 headers=headers,
                 idempotency_key=idempotency_key,
@@ -926,11 +932,12 @@ class AsyncPinpageCategories:
         page_size: int | NotGiven = NOT_GIVEN,
         page_token: str | NotGiven = NOT_GIVEN,
         parent_category_id: str | NotGiven = NOT_GIVEN,
+        tree_etag: str | NotGiven = NOT_GIVEN,
         headers: Mapping[str, str] | None = None,
         idempotency_key: str | None = None,
         max_pages: int | None = None,
     ) -> AsyncIterator[models.Category]:
-        "ListCategories\n\nList one level of direct child categories.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\norderBy: Optional. name asc (default) or updated_at desc.\n\nparentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node."
+        "ListCategories\n\nList one level of direct child categories.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\norderBy: Optional. name asc (default) or updated_at desc.\n\nparentCategoryId: Optional. Omit to list roots; otherwise list direct children of this node.\n\ntreeEtag: Optional. Tree snapshot validator obtained from a previous response. When\n present, the listing is served from that snapshot; when the snapshot is no\n longer readable the request fails with PINPAGE_TREE_SNAPSHOT_STALE so\n directory and page listings are never stitched from different tree\n versions. Page tokens embed their snapshot and fail the same way once\n stale; clients restart from the first page with a fresh snapshot."
         return cast(
             AsyncIterator[models.Category],
             self._client.paginate(
@@ -944,6 +951,7 @@ class AsyncPinpageCategories:
                     "page_size": page_size,
                     "page_token": page_token,
                     "parentCategoryId": parent_category_id,
+                    "treeEtag": tree_etag,
                 },
                 headers=headers,
                 idempotency_key=idempotency_key,
@@ -1462,6 +1470,66 @@ class AsyncPinpageJobs:
         )
 
 
+class PinpageLibrary:
+    def __init__(self, client: BaseClient) -> None:
+        self._client = client
+
+    def snapshot(
+        self,
+        user_id: str,
+        *,
+        body: models.PinpageLibrarySnapshotBody,
+        headers: Mapping[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> models.GetLibrarySnapshotResponse:
+        "GetLibrarySnapshot\n\nReturn a bounded page of a frozen library; only the final page signs the\n reset receipt. Requires trusted Nova App/User/Device and a valid descriptor."
+        return cast(
+            models.GetLibrarySnapshotResponse,
+            self._client.request(
+                "POST",
+                "/v1/users/{user_id}/pinpage-library:snapshot".replace(
+                    "{user_id}", quote(str(user_id), safe="")
+                ),
+                response_type=models.GetLibrarySnapshotResponse,
+                query={},
+                headers=headers,
+                idempotency_key=idempotency_key,
+                body=body,
+                idempotent=True,
+            ),
+        )
+
+
+class AsyncPinpageLibrary:
+    def __init__(self, client: AsyncBaseClient) -> None:
+        self._client = client
+
+    async def snapshot(
+        self,
+        user_id: str,
+        *,
+        body: models.PinpageLibrarySnapshotBody,
+        headers: Mapping[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> models.GetLibrarySnapshotResponse:
+        "GetLibrarySnapshot\n\nReturn a bounded page of a frozen library; only the final page signs the\n reset receipt. Requires trusted Nova App/User/Device and a valid descriptor."
+        return cast(
+            models.GetLibrarySnapshotResponse,
+            await self._client.request(
+                "POST",
+                "/v1/users/{user_id}/pinpage-library:snapshot".replace(
+                    "{user_id}", quote(str(user_id), safe="")
+                ),
+                response_type=models.GetLibrarySnapshotResponse,
+                query={},
+                headers=headers,
+                idempotency_key=idempotency_key,
+                body=body,
+                idempotent=True,
+            ),
+        )
+
+
 class PinpageMaterials:
     def __init__(self, client: BaseClient) -> None:
         self._client = client
@@ -1652,10 +1720,12 @@ class PinpagePages:
         order_by: str | NotGiven = NOT_GIVEN,
         page_size: int | NotGiven = NOT_GIVEN,
         page_token: str | NotGiven = NOT_GIVEN,
+        root_only: bool | NotGiven = NOT_GIVEN,
+        tree_etag: str | NotGiven = NOT_GIVEN,
         headers: Mapping[str, str] | None = None,
         idempotency_key: str | None = None,
     ) -> models.ListPagesResponse:
-        "ListPages\n\nList the user's recent pages or pages directly assigned to one category.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\ncategoryId: Optional. Restrict results to one direct category.\n\norderBy: Optional. created_at desc (default) or created_at asc."
+        "ListPages\n\nList the user's recent pages or pages directly assigned to one category.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\ncategoryId: Optional. Restrict results to one direct category. Omitting both this\n field and root_only keeps the legacy \"all recent pages\" listing and never\n means root-only.\n\norderBy: Optional. created_at desc (default) or created_at asc.\n\nrootOnly: Optional. Explicitly restrict results to pages placed directly at the\n root, regardless of their classification status. Mutually exclusive with\n category_id; sending both is rejected with PINPAGE_CATEGORY_FILTER_CONFLICT.\n\ntreeEtag: Optional. Tree snapshot validator obtained from a previous ListCategories\n or ListPages response. When present, the listing is served from that\n snapshot; when the snapshot is no longer readable the request fails with\n PINPAGE_TREE_SNAPSHOT_STALE instead of stitching a mixed snapshot. Page\n tokens embed their snapshot and fail with the same error once stale;\n clients must restart from the first page with a fresh snapshot."
         return cast(
             models.ListPagesResponse,
             self._client.request(
@@ -1669,6 +1739,8 @@ class PinpagePages:
                     "orderBy": order_by,
                     "page_size": page_size,
                     "page_token": page_token,
+                    "rootOnly": root_only,
+                    "treeEtag": tree_etag,
                 },
                 headers=headers,
                 idempotency_key=idempotency_key,
@@ -1684,11 +1756,13 @@ class PinpagePages:
         order_by: str | NotGiven = NOT_GIVEN,
         page_size: int | NotGiven = NOT_GIVEN,
         page_token: str | NotGiven = NOT_GIVEN,
+        root_only: bool | NotGiven = NOT_GIVEN,
+        tree_etag: str | NotGiven = NOT_GIVEN,
         headers: Mapping[str, str] | None = None,
         idempotency_key: str | None = None,
         max_pages: int | None = None,
     ) -> Iterator[models.PageSummary]:
-        "ListPages\n\nList the user's recent pages or pages directly assigned to one category.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\ncategoryId: Optional. Restrict results to one direct category.\n\norderBy: Optional. created_at desc (default) or created_at asc."
+        "ListPages\n\nList the user's recent pages or pages directly assigned to one category.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\ncategoryId: Optional. Restrict results to one direct category. Omitting both this\n field and root_only keeps the legacy \"all recent pages\" listing and never\n means root-only.\n\norderBy: Optional. created_at desc (default) or created_at asc.\n\nrootOnly: Optional. Explicitly restrict results to pages placed directly at the\n root, regardless of their classification status. Mutually exclusive with\n category_id; sending both is rejected with PINPAGE_CATEGORY_FILTER_CONFLICT.\n\ntreeEtag: Optional. Tree snapshot validator obtained from a previous ListCategories\n or ListPages response. When present, the listing is served from that\n snapshot; when the snapshot is no longer readable the request fails with\n PINPAGE_TREE_SNAPSHOT_STALE instead of stitching a mixed snapshot. Page\n tokens embed their snapshot and fail with the same error once stale;\n clients must restart from the first page with a fresh snapshot."
         return cast(
             Iterator[models.PageSummary],
             self._client.paginate(
@@ -1702,6 +1776,8 @@ class PinpagePages:
                     "orderBy": order_by,
                     "page_size": page_size,
                     "page_token": page_token,
+                    "rootOnly": root_only,
+                    "treeEtag": tree_etag,
                 },
                 headers=headers,
                 idempotency_key=idempotency_key,
@@ -1792,6 +1868,36 @@ class PinpagePages:
             ),
         )
 
+    def retry_page_classification(
+        self,
+        page_id: str,
+        user_id: str,
+        *,
+        body: models.PinpagePagesRetryPageClassificationBody,
+        x_idempotency_key: str,
+        headers: Mapping[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> models.RetryPageClassificationResponse:
+        "RetryPageClassification\n\nAccept an idempotent explicit recovery of the current failed and\n recoverable classification evaluation. This is the classification\n recovery entry; it never reuses generation retry and never changes the\n attribution by itself.\n\npage_id: Required. Owned page whose current classification evaluation failed.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\nX-Idempotency-Key: Required opaque idempotency key for this operation."
+        request_headers = dict(headers or {})
+        if not isinstance(x_idempotency_key, NotGiven):
+            request_headers["X-Idempotency-Key"] = str(x_idempotency_key)
+        return cast(
+            models.RetryPageClassificationResponse,
+            self._client.request(
+                "POST",
+                "/v1/users/{user_id}/pinpage-pages/{page_id}:retry-classification".replace(
+                    "{page_id}", quote(str(page_id), safe="")
+                ).replace("{user_id}", quote(str(user_id), safe="")),
+                response_type=models.RetryPageClassificationResponse,
+                query={},
+                headers=request_headers,
+                idempotency_key=idempotency_key,
+                body=body,
+                idempotent=True,
+            ),
+        )
+
 
 class AsyncPinpagePages:
     def __init__(self, client: AsyncBaseClient) -> None:
@@ -1869,10 +1975,12 @@ class AsyncPinpagePages:
         order_by: str | NotGiven = NOT_GIVEN,
         page_size: int | NotGiven = NOT_GIVEN,
         page_token: str | NotGiven = NOT_GIVEN,
+        root_only: bool | NotGiven = NOT_GIVEN,
+        tree_etag: str | NotGiven = NOT_GIVEN,
         headers: Mapping[str, str] | None = None,
         idempotency_key: str | None = None,
     ) -> models.ListPagesResponse:
-        "ListPages\n\nList the user's recent pages or pages directly assigned to one category.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\ncategoryId: Optional. Restrict results to one direct category.\n\norderBy: Optional. created_at desc (default) or created_at asc."
+        "ListPages\n\nList the user's recent pages or pages directly assigned to one category.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\ncategoryId: Optional. Restrict results to one direct category. Omitting both this\n field and root_only keeps the legacy \"all recent pages\" listing and never\n means root-only.\n\norderBy: Optional. created_at desc (default) or created_at asc.\n\nrootOnly: Optional. Explicitly restrict results to pages placed directly at the\n root, regardless of their classification status. Mutually exclusive with\n category_id; sending both is rejected with PINPAGE_CATEGORY_FILTER_CONFLICT.\n\ntreeEtag: Optional. Tree snapshot validator obtained from a previous ListCategories\n or ListPages response. When present, the listing is served from that\n snapshot; when the snapshot is no longer readable the request fails with\n PINPAGE_TREE_SNAPSHOT_STALE instead of stitching a mixed snapshot. Page\n tokens embed their snapshot and fail with the same error once stale;\n clients must restart from the first page with a fresh snapshot."
         return cast(
             models.ListPagesResponse,
             await self._client.request(
@@ -1886,6 +1994,8 @@ class AsyncPinpagePages:
                     "orderBy": order_by,
                     "page_size": page_size,
                     "page_token": page_token,
+                    "rootOnly": root_only,
+                    "treeEtag": tree_etag,
                 },
                 headers=headers,
                 idempotency_key=idempotency_key,
@@ -1901,11 +2011,13 @@ class AsyncPinpagePages:
         order_by: str | NotGiven = NOT_GIVEN,
         page_size: int | NotGiven = NOT_GIVEN,
         page_token: str | NotGiven = NOT_GIVEN,
+        root_only: bool | NotGiven = NOT_GIVEN,
+        tree_etag: str | NotGiven = NOT_GIVEN,
         headers: Mapping[str, str] | None = None,
         idempotency_key: str | None = None,
         max_pages: int | None = None,
     ) -> AsyncIterator[models.PageSummary]:
-        "ListPages\n\nList the user's recent pages or pages directly assigned to one category.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\ncategoryId: Optional. Restrict results to one direct category.\n\norderBy: Optional. created_at desc (default) or created_at asc."
+        "ListPages\n\nList the user's recent pages or pages directly assigned to one category.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\ncategoryId: Optional. Restrict results to one direct category. Omitting both this\n field and root_only keeps the legacy \"all recent pages\" listing and never\n means root-only.\n\norderBy: Optional. created_at desc (default) or created_at asc.\n\nrootOnly: Optional. Explicitly restrict results to pages placed directly at the\n root, regardless of their classification status. Mutually exclusive with\n category_id; sending both is rejected with PINPAGE_CATEGORY_FILTER_CONFLICT.\n\ntreeEtag: Optional. Tree snapshot validator obtained from a previous ListCategories\n or ListPages response. When present, the listing is served from that\n snapshot; when the snapshot is no longer readable the request fails with\n PINPAGE_TREE_SNAPSHOT_STALE instead of stitching a mixed snapshot. Page\n tokens embed their snapshot and fail with the same error once stale;\n clients must restart from the first page with a fresh snapshot."
         return cast(
             AsyncIterator[models.PageSummary],
             self._client.paginate(
@@ -1919,6 +2031,8 @@ class AsyncPinpagePages:
                     "orderBy": order_by,
                     "page_size": page_size,
                     "page_token": page_token,
+                    "rootOnly": root_only,
+                    "treeEtag": tree_etag,
                 },
                 headers=headers,
                 idempotency_key=idempotency_key,
@@ -2003,6 +2117,36 @@ class AsyncPinpagePages:
                 response_type=models.RenamePageResponse,
                 query={},
                 headers=headers,
+                idempotency_key=idempotency_key,
+                body=body,
+                idempotent=True,
+            ),
+        )
+
+    async def retry_page_classification(
+        self,
+        page_id: str,
+        user_id: str,
+        *,
+        body: models.PinpagePagesRetryPageClassificationBody,
+        x_idempotency_key: str,
+        headers: Mapping[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> models.RetryPageClassificationResponse:
+        "RetryPageClassification\n\nAccept an idempotent explicit recovery of the current failed and\n recoverable classification evaluation. This is the classification\n recovery entry; it never reuses generation retry and never changes the\n attribution by itself.\n\npage_id: Required. Owned page whose current classification evaluation failed.\n\nuser_id: Required. Owner path; accepts me or the authenticated user's identifier.\n\nX-Idempotency-Key: Required opaque idempotency key for this operation."
+        request_headers = dict(headers or {})
+        if not isinstance(x_idempotency_key, NotGiven):
+            request_headers["X-Idempotency-Key"] = str(x_idempotency_key)
+        return cast(
+            models.RetryPageClassificationResponse,
+            await self._client.request(
+                "POST",
+                "/v1/users/{user_id}/pinpage-pages/{page_id}:retry-classification".replace(
+                    "{page_id}", quote(str(page_id), safe="")
+                ).replace("{user_id}", quote(str(user_id), safe="")),
+                response_type=models.RetryPageClassificationResponse,
+                query={},
+                headers=request_headers,
                 idempotency_key=idempotency_key,
                 body=body,
                 idempotent=True,
