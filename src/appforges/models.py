@@ -619,6 +619,11 @@ UserStatus: TypeAlias = Literal[
 
 
 class LookupUserResponse(SDKModel):
+    conversion_app_id: Annotated[str | None, AfterValidator(non_null)] = Field(
+        default=None,
+        alias="conversion_app_id",
+        description="Verified conversion app for directory users with registration read access.\n Omitted for other callers and when attribution is unknown.",
+    )
     email_masked: Annotated[str | None, AfterValidator(non_null)] = Field(
         default=None,
         alias="email_masked",
@@ -634,6 +639,11 @@ class LookupUserResponse(SDKModel):
     )
     phone_masked: Annotated[str | None, AfterValidator(non_null)] = Field(
         default=None, alias="phone_masked", description=""
+    )
+    registered_at: Annotated[Timestamp | None, AfterValidator(non_null)] = Field(
+        default=None,
+        alias="registered_at",
+        description="Smithy user directory only. Account creation time, falling back to the\n recorded registration event. Absent when neither timestamp is known.",
     )
     status: Annotated[UserStatus | None, AfterValidator(non_null)] = Field(
         default=None, alias="status", description="Account lifecycle status."
